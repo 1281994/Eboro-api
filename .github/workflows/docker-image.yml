@@ -1,0 +1,77 @@
+name: Deploy Monolith to Digital Ocean (Feature)
+
+on:
+  push:
+    branches: [ "feature/qualitative-evaluation" ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore Eboro-api.sln
+
+      - name: Build
+        run: dotnet build Eboro-api.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test Eboro-api.sln --configuration Release --no-build --verbosity
+          normal
+
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+      - name: Authenticate to DigitalOcean Container Registry
+        run: doctl registry login --expiry-seconds 600
+
+      - name: Build Docker image for monolith
+        run: |
+          docker build . \
+            --file Eboro-api/Dockerfile \
+            --tag eboro-monolith:feature-qualitative-evaluation
+
+      - name: Tag image for Container Registry
+        run: |
+          docker tag eboro-monolith:feature-qualitative-evaluation registry.digitalocean.com/boro-microservices/eboro-monolith:feature-qualitative-evaluation
+
+      - name: Push image to Container Registry
+        run: |
+          docker push registry.digitalocean.com/boro-microservices/eboro-monolith:feature-qualitative-evaluation
+
+      - name: Add droplet to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.DROPLET_IP_NEW }} >> ~/.ssh/known_hosts
+
+      - name: Deploy to NEW VPS
+        run: |
+          echo "${{ secrets.SSH_PRIVATE_KEY_NEW }}" > key.pem
+          chmod 600 key.pem
+
+          doctl compute ssh ${{ secrets.DROPLET_NAME_NEW }} \
+            --ssh-user root \
+            --ssh-key-path key.pem \
+            --ssh-command "
+              echo ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }} | docker login registry.digitalocean.com -u doctl --password-stdin
+              
+              docker pull registry.digitalocean.com/boro-microservices/eboro-monolith:feature-qualitative-evaluation
+              
+              docker stop eboro-monolith-feature-qualitative-evaluation 2>/dev/null || true
+              docker rm eboro-monolith-feature-qualitative-evaluation 2>/dev/null || true
+              
+              docker run -d --name eboro-monolith-feature-qualitative-evaluation \
+                -p 8080:8080 \
+                -p 8082:8081 \
+                registry.digitalocean.com/boro-microservices/eboro-monolith:feature-qualitative-evaluation
+            "

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Eboro_api", "Eboro-api\Eboro_api.csproj", "{9323550E-CA30-48DE-A2AD-FE3585CD1227}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9323550E-CA30-48DE-A2AD-FE3585CD1227}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9323550E-CA30-48DE-A2AD-FE3585CD1227}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9323550E-CA30-48DE-A2AD-FE3585CD1227}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9323550E-CA30-48DE-A2AD-FE3585CD1227}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1F6E7ECE-E33B-4CF3-BB90-3B36F542980C}
+	EndGlobalSection
+EndGlobal

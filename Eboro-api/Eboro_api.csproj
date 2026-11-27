@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Eboro_api</RootNamespace>
+    <UserSecretsId>ba03a2ac-415b-4a73-88e8-4c88d829bea9</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DocumentationFile>bin\$(Configuration)\net9.0\$(AssemblyName).xml</DocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Features\Customer\Services\Queries\GetCustomersByRoute\NewFolder\**" />
+    <Compile Remove="Features\Employee\Services\Commands\NewFolder1\**" />
+    <Compile Remove="Utils\**" />
+    <Content Remove="Features\Customer\Services\Queries\GetCustomersByRoute\NewFolder\**" />
+    <Content Remove="Features\Employee\Services\Commands\NewFolder1\**" />
+    <Content Remove="Utils\**" />
+    <EmbeddedResource Remove="Features\Customer\Services\Queries\GetCustomersByRoute\NewFolder\**" />
+    <EmbeddedResource Remove="Features\Employee\Services\Commands\NewFolder1\**" />
+    <EmbeddedResource Remove="Utils\**" />
+    <None Remove="Features\Customer\Services\Queries\GetCustomersByRoute\NewFolder\**" />
+    <None Remove="Features\Employee\Services\Commands\NewFolder1\**" />
+    <None Remove="Utils\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="IdentityData.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="4.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.14.14" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="9.0.6" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.14.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\Customer\Services\Commands\DeleteCustomer\" />
+    <Folder Include="Features\Prospect\Services\Commands\DeleteProspect\" />
+    <Folder Include="Features\Reporting\Models\" />
+    <Folder Include="Features\RiskEvaluation\" />
+  </ItemGroup>
+
+</Project>
